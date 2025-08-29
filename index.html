@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mokoma Brothers Exam Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            margin: 20px 0;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #2575fc;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            color: #6a11cb;
+            margin: 20px 0 10px;
+            font-size: 1.8rem;
+        }
+        
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            background: #f5f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .timer {
+            background: #ff6b6b;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        
+        .question {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #6a11cb;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #2575fc;
+            margin-bottom: 5px;
+        }
+        
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin: 5px 0 15px;
+            font-size: 16px;
+        }
+        
+        input:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+        
+        .btn {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background: #6a11cb;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-submit {
+            background: #20bf6b;
+        }
+        
+        .btn-reset {
+            background: #eb3b5a;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .results {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #e8f7ef;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #20bf6b;
+            margin: 10px 0;
+        }
+        
+        .student-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .student-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .student-info {
+                flex-direction: column;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mokoma Brothers Exam Portal</h1>
+            <p>Test your knowledge in Mathematics, Religion, and Lesotho History</p>
+        </header>
+        
+        <div class="student-selector">
+            <button class="btn student-btn" onclick="selectStudent('Khotso')">Khotso (Standard 7)</button>
+            <button class="btn student-btn" onclick="selectStudent('Bongani')">Bongani (Standard 5)</button>
+        </div>
+        
+        <div class="student-info">
+            <div>
+                <strong>Student:</strong> <span id="student-name">Please select a student</span>
+            </div>
+            <div>
+                <strong>Grade:</strong> <span id="student-grade">-</span>
+            </div>
+        </div>
+        
+        <div class="timer">
+            Time Remaining: <span id="time">30:00</span>
+        </div>
+        
+        <form id="exam-form">
+            <h2>Mathematics</h2>
+            <div id="math-questions">
+                <!-- Math questions will be inserted here based on student selection -->
+            </div>
+            
+            <h2>Religion & Lesotho History</h2>
+            <div id="bonus-questions">
+                <!-- Bonus questions will be inserted here -->
+            </div>
+            
+            <div class="controls">
+                <button type="button" class="btn btn-submit" onclick="submitExam()">Submit Exam</button>
+                <button type="reset" class="btn btn-reset">Clear Answers</button>
+            </div>
+        </form>
+        
+        <div class="results" id="results">
+            <h2>Exam Results</h2>
+            <p>Your exam has been graded. Here are your results:</p>
+            <div class="score" id="score">0/20</div>
+            <p id="result-message"></p>
+            <button class="btn" onclick="location.reload()">Take Another Exam</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Mokoma Brothers Exam Portal | Designed for Standard 5 & 7 Students</p>
+    </footer>
+
+    <script>
+        // Student data
+        const students = {
+            Khotso: {
+                name: "Khotso Mokoma",
+                grade: "Standard 7",
+                mathQuestions: [
+                    { question: "Solve for x: 3x + 7 = 22", answer: "5" },
+                    { question: "Calculate the area of a rectangle with length 8cm and width 5cm", answer: "40" },
+                    { question: "What is 3/4 of 60?", answer: "45" },
+                    { question: "Simplify: 2(3x - 5) + 4x", answer: "10x-10" },
+                    { question: "If a train travels at 80 km/h, how far will it travel in 2.5 hours?", answer: "200" },
+                    { question: "Solve: 15% of 300", answer: "45" },
+                    { question: "Find the value of 5² + 3³", answer: "52" },
+                    { question: "Calculate the perimeter of a square with side length 6cm", answer: "24" },
+                    { question: "If y = 2x + 3 and x = 4, what is the value of y?", answer: "11" },
+                    { question: "What is the average of 12, 15, 18, and 21?", answer: "16.5" }
+                ]
+            },
+            Bongani: {
+                name: "Bongani Mokoma",
+                grade: "Standard 5",
+                mathQuestions: [
+                    { question: "What is 25 + 37?", answer: "62" },
+                    { question: "Multiply: 6 × 8", answer: "48" },
+                    { question: "Subtract: 84 - 29", answer: "55" },
+                    { question: "How many sides does a hexagon have?", answer: "6" },
+                    { question: "What is 1/2 of 30?", answer: "15" },
+                    { question: "If you have 5 apples and you get 3 more, how many do you have?", answer: "8" },
+                    { question: "What is 7 × 9?", answer: "63" },
+                    { question: "How many minutes are in an hour?", answer: "60" },
+                    { question: "What is 100 - 45?", answer: "55" },
+                    { question: "What is 3 times 4?", answer: "12" }
+                ]
+            }
+        };
+
+        // Bonus questions (same for both students)
+        const bonusQuestions = [
+            { question: "What is the capital city of Lesotho?", answer: "Maseru" },
+            { question: "Who was the first king of Lesotho?", answer: "Moshoeshoe" },
+            { question: "In which year did Lesotho gain independence?", answer: "1966" },
+            { question: "What is the traditional blanket of Lesotho called?", answer: "Seanamarena" },
+            { question: "What is the main religion in Lesotho?", answer: "Christianity" },
+            { question: "Which mountain is the highest in Lesotho?", answer: "Thabana Ntlenyana" },
+            { question: "What is the traditional hat of Lesotho called?", answer: "Mokorotlo" },
+            { question: "Which country completely surrounds Lesotho?", answer: "South Africa" },
+            { question: "What is the currency of Lesotho?", answer: "Loti" },
+            { question: "What are the colors of the Lesotho flag? (list them)", answer: "Blue, white, green, black" }
+        ];
+
+        let currentStudent = null;
+        let timeLeft = 30 * 60; // 30 minutes in seconds
+        let timerInterval = null;
+
+        // Function to select a student and generate the appropriate exam
+        function selectStudent(student) {
+            currentStudent = students[student];
+            document.getElementById('student-name').textContent = currentStudent.name;
+            document.getElementById('student-grade').textContent = currentStudent.grade;
+            
+            // Generate math questions
+            const mathContainer = document.getElementById('math-questions');
+            mathContainer.innerHTML = '';
+            
+            currentStudent.mathQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <div class="question-number">Question ${index + 1}</div>
+                    <div>${q.question}</div>
+                    <input type="text" name="math-${index}" placeholder="Your answer" required>
+                `;
+                mathContainer.appendChild(questionDiv);
+            });
+            
+            // Generate bonus questions
+            const bonusContainer = document.getElementById('bonus-questions');
+            bonusContainer.innerHTML = '';
+            
+            bonusQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <div class="question-number">Bonus Question ${index + 1}</div>
+                    <div>${q.question}</div>
+                    <input type="text" name="bonus-${index}" placeholder="Your answer" required>
+                `;
+                bonusContainer.appendChild(questionDiv);
+            });
+            
+            // Start the timer
+            startTimer();
+        }
+
+        // Function to start the timer
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 30 * 60;
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time's up! Submitting your exam now.");
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        // Function to update the timer display
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('time').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Function to submit the exam
+        function submitExam() {
+            clearInterval(timerInterval);
+            
+            // Calculate score
+            let score = 0;
+            const form = document.getElementById('exam-form');
+            const formData = new FormData(form);
+            
+            // Check math answers
+            currentStudent.mathQuestions.forEach((q, index) => {
+                const userAnswer = formData.get(`math-${index}`).trim().toLowerCase();
+                if (userAnswer === q.answer.toLowerCase()) {
+                    score++;
+                }
+            });
+            
+            // Check bonus answers
+            bonusQuestions.forEach((q, index) => {
+                const userAnswer = formData.get(`bonus-${index}`).trim().toLowerCase();
+                if (userAnswer === q.answer.toLowerCase()) {
+                    score++;
+                }
+            });
+            
+            // Display results
+            const totalQuestions = currentStudent.mathQuestions.length + bonusQuestions.length;
+            const percentage = (score / totalQuestions) * 100;
+            
+            document.getElementById('score').textContent = `${score}/${totalQuestions}`;
+            
+            let message = "";
+            if (percentage >= 80) {
+                message = "Excellent work! You've demonstrated a strong understanding of the material.";
+            } else if (percentage >= 60) {
+                message = "Good job! You have a solid grasp of most concepts.";
+            } else if (percentage >= 40) {
+                message = "You passed, but there's room for improvement. Keep studying!";
+            } else {
+                message = "You need to review the material. Don't give up!";
+            }
+            
+            document.getElementById('result-message').textContent = message;
+            document.getElementById('results').style.display = 'block';
+            
+            // Prepare data for email submission
+            const emailData = {
+                student: currentStudent.name,
+                grade: currentStudent.grade,
+                score: `${score}/${totalQuestions}`,
+                percentage: `${percentage.toFixed(1)}%`,
+                message: message
+            };
+            
+            // In a real implementation, we would send this data via Web3Forms
+            console.log("Email data prepared:", emailData);
+            alert("Exam submitted! Results would be emailed to your teacher.");
+        }
+
+        // Initialize the page
+        window.onload = function() {
+            // Display initial instructions
+            document.getElementById('math-questions').innerHTML = '<p>Please select a student to begin the exam.</p>';
+            document.getElementById('bonus-questions').innerHTML = '<p>The exam includes bonus questions about religion and Lesotho history.</p>';
+        };
+    </script>
+</body>
+</html>
