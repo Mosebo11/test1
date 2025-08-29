@@ -419,9 +419,92 @@
                 message: message
             };
             
-            // In a real implementation, we would send this data via Web3Forms
-            console.log("Email data prepared:", emailData);
-            alert("Exam submitted! Results would be emailed to your teacher.");
+           // Function to submit the exam
+function submitExam() {
+    clearInterval(timerInterval);
+    
+    // Calculate score
+    let score = 0;
+    const form = document.getElementById('exam-form');
+    const formData = new FormData(form);
+    
+    // Check math answers
+    currentStudent.mathQuestions.forEach((q, index) => {
+        const userAnswer = formData.get(`math-${index}`).trim().toLowerCase();
+        if (userAnswer === q.answer.toLowerCase()) {
+            score++;
+        }
+    });
+    
+    // Check bonus answers
+    bonusQuestions.forEach((q, index) => {
+        const userAnswer = formData.get(`bonus-${index}`).trim().toLowerCase();
+        if (userAnswer === q.answer.toLowerCase()) {
+            score++;
+        }
+    });
+    
+    // Display results
+    const totalQuestions = currentStudent.mathQuestions.length + bonusQuestions.length;
+    const percentage = (score / totalQuestions) * 100;
+    
+    document.getElementById('score').textContent = `${score}/${totalQuestions}`;
+    
+    let message = "";
+    if (percentage >= 80) {
+        message = "Excellent work! You've demonstrated a strong understanding of the material.";
+    } else if (percentage >= 60) {
+        message = "Good job! You have a solid grasp of most concepts.";
+    } else if (percentage >= 40) {
+        message = "You passed, but there's room for improvement. Keep studying!";
+    } else {
+        message = "You need to review the material. Don't give up!";
+    }
+    
+    document.getElementById('result-message').textContent = message;
+    document.getElementById('results').style.display = 'block';
+    
+    // Prepare email data
+    const emailData = {
+        access_key: "97709218-bc1e-4840-a64c-c31666f5aa39",
+        subject: `Exam Results for ${currentStudent.name}`,
+        from_name: "Mokoma Brothers Exam Portal",
+        from_email: "no-reply@mokoma-portal.com",
+        replyto: "mosebots11@gmail.com",
+        to: "mosebots11@gmail.com",
+        message: `
+Student: ${currentStudent.name}
+Grade: ${currentStudent.grade}
+Score: ${score}/${totalQuestions}
+Percentage: ${percentage.toFixed(1)}%
+Feedback: ${message}
+        `
+    };
+
+    // Send data to Web3Forms API
+    fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+        },
+        body: JSON.stringify(emailData)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("✅ Exam submitted! Results have been emailed to your teacher.");
+        } else {
+            alert("⚠️ Failed to send results. Please try again.");
+            console.error(data);
+        }
+    })
+    .catch(err => {
+        console.error("Error sending email:", err);
+        alert("❌ Network error. Could not send results.");
+    });
+}
+
         }
 
         // Initialize the page
